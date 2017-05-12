@@ -29,11 +29,11 @@ Trait data can be stored in different formats.
 
 For literature data or data colated from different sources, most people use a **matrix format**, where species names correspond to rows and trait names correspond to columns, or vice versa. Usually, only one layer of information is provided in such tables, i.e. the average trait value of a given species. Intra-specific variation or repeated measures are not reported. Additional information, e.g. about the source of the data, the variance or the unit of measurement, would be stored in additional tables. 
 
-Alternatively, **table formats** (one row per species or specimen) will report several layers of trait information for a single observation in each row. Thus, each row usually corresponds to a species or taxon or a single observation (in case multiple specimens of a species have been measured). The columns carry multiple trait values, e.g. several morphometric metrics, as well  as additional information about the specimens, e.g. where the specimen was sampled. This format is often used for measured data. 
+Alternatively, **table formats** will report several layers of trait information for a single observation in each row.  Thus, each row usually corresponds to a species or taxon (i.e. values are averaged or generalized to species level)  or a single observation (in case multiple specimens of a species have been measured). The columns correspond to multiple trait values, e.g. several morphometric metrics, as well  as additional information about the specimens, e.g. where the specimen was sampled. This format is often used for measured data. 
 
-A **long-table format** (one row per trait measurement) is the most versatile format for computational tasks and is what the package produces as an output: Here, each row corresponds to a single measurement of a trait value, i.e. there is at least one column specifying the species or taxon, another column specifying the trait measured plus a third column containing the trait value. Many more columns can be provided, specifying information about this particular measurement, e.g. which specimen it belongs to, where the specimen came from, or which method was applied to get this measurement.
+A **long-table format** (one row per trait measurement) is the most versatile format for computational tasks and is what the package produces as an output: Here, each row corresponds to a single measurement of a trait value, i.e. there is at least one column specifying the species or taxon, another column specifying the trait measured plus a third column containing the trait value. The measurements referring to a single specimen -- e.g. length and width measurements of a single leaf or different body measures of a single insect -- are linked via a unique specimenID. Many more columns can be provided, specifying information about this particular measurement, e.g. which specimen it belongs to, where the specimen came from, or which method was applied to get this measurement. Averaging trait values across each species can be used to produce a trait matrix. 
 
-Whichever format your data are, the R-package allows you to handle them. 
+Whichever format your data are, the R-package was designed to convert them into a standardised long-table format and provides some functions for handling them. 
 
 # 2. provide mapping tables
 
@@ -61,7 +61,7 @@ where the list entry names (left of `=`) are the column names as accepted by the
 
 ## standardisation of taxon names
 
-The package standardises **species names** provided by the user to accepted species names according to the GBIF Backbone Taxonomy. Other taxonomic services can be selected, but GBIF is by far the most complete.  
+The package standardises **species names** provided by the user to accepted species names according to the GBIF Backbone Taxonomy. Other taxonomic services can be selected, but GBIF is by far the most complete. 
 
 ## standardisation of trait names
 
